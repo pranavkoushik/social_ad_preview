@@ -1,0 +1,12 @@
+{
+  "name": "social-adpreview",
+  "version": "1.0.0",
+  "description": "AI-Powered Ad Preview Generation System",
+  "private": true,
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "start": "echo 'Run in two terminals: npm run dev:backend  AND  npm run dev:frontend'"
+  }
+}

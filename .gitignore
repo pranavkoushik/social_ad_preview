@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.db
+data.json
+backend/uploads/*.png
+backend/uploads/*.jpg
+backend/uploads/*.jpeg
+!backend/uploads/.gitkeep
+.vercel
