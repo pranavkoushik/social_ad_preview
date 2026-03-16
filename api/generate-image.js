@@ -2,10 +2,6 @@ import OpenAI from 'openai';
 import crypto from 'crypto';
 import { saveUpload } from './_uploads.js';
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST,OPTIONS');
@@ -15,6 +11,12 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
+
+  if (!process.env.OPENAI_API_KEY) {
+    return res.status(500).json({ error: 'Image generation failed', details: 'OPENAI_API_KEY is not configured on the server' });
+  }
+
+  const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
   const { product_name, product_description, campaign_message, style } = req.body;
 

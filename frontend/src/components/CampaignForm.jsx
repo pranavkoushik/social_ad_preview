@@ -97,8 +97,13 @@ export default function CampaignForm({ onGenerate, loading }) {
           style: aiStyle,
         }),
       });
+      if (!res.ok) {
+        const text = await res.text();
+        let msg = 'Server error';
+        try { const j = JSON.parse(text); msg = j.details || j.error || msg; } catch { msg = text || msg; }
+        throw new Error(msg);
+      }
       const data = await res.json();
-      if (!res.ok) throw new Error(data.details || data.error);
       set('media_assets', [...form.media_assets, data.file.path]);
       const imgUrl = getImageUrl(data.file.path);
       setAiPreview(imgUrl);
